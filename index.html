@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Remodelaciones Dale Jiménez</title>
+<meta name="claude:search" content="Sitio web de Remodelaciones Dale Jiménez, empresa de construcción y remodelación en Nicaragua. Muestra los servicios (soldadura, fontanería, construcción, electricidad, granito y remodelaciones), el proceso de trabajo y un formulario que arma una solicitud de cotización por WhatsApp. Diseño industrial en tonos azul acero y chispa amarilla.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef0ef; --surface:#ffffff; --ink:#142129; --muted:#4b5b64;
+  --steel:#17384a; --steel-ink:#f4f7f8; --spark:#f2b632; --spark-ink:#1b1403;
+  --line:#cdd4d7; --speck:rgba(20,33,41,.09);
+  --head:"Bricolage Grotesque","Arial Narrow",Arial,sans-serif;
+  --body:"Figtree",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  color-scheme:light;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f1b22; --surface:#16262f; --ink:#eaf0f2; --muted:#9fb0b8;
+    --steel:#0c2431; --steel-ink:#f4f7f8; --line:#2a3f4b; --speck:rgba(255,255,255,.06);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0f1b22; --surface:#16262f; --ink:#eaf0f2; --muted:#9fb0b8;
+  --steel:#0c2431; --steel-ink:#f4f7f8; --line:#2a3f4b; --speck:rgba(255,255,255,.06);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px);scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.6 var(--body)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--steel);z-index:30}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--spark);outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 1.25rem}
+h1,h2,h3{font-family:var(--head);line-height:1.05;margin:0}
+
+/* barra superior */
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--steel);color:var(--steel-ink)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:1rem}
+.brand{font:800 1.05rem var(--head);text-decoration:none;letter-spacing:.01em}
+.bar nav{display:flex;gap:1.25rem;font-size:.95rem}
+.bar nav a{text-decoration:none;opacity:.85}
+.bar nav a:hover{opacity:1;text-decoration:underline;text-decoration-color:var(--spark);text-underline-offset:6px}
+@media(max-width:640px){.bar nav{display:none}}
+
+/* botones */
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.85rem 1.4rem;border-radius:4px;font-weight:700;text-decoration:none;border:2px solid transparent;cursor:pointer;font-family:var(--body);font-size:1rem}
+.btn-spark{background:var(--spark);color:var(--spark-ink)}
+.btn-spark:hover{filter:brightness(1.06)}
+.btn-line{border-color:currentColor;color:var(--steel-ink)}
+.btn-line:hover{background:rgba(255,255,255,.1)}
+
+/* hero: granito con cordón de soldadura */
+.hero{position:relative;background:var(--steel);color:var(--steel-ink);overflow:hidden;
+  background-image:
+    radial-gradient(circle at 12% 22%,rgba(255,255,255,.07) 0 1.5px,transparent 2px),
+    radial-gradient(circle at 63% 71%,rgba(255,255,255,.06) 0 2px,transparent 2.5px),
+    radial-gradient(circle at 87% 18%,rgba(255,255,255,.08) 0 1px,transparent 1.5px),
+    radial-gradient(circle at 38% 52%,rgba(0,0,0,.18) 0 2px,transparent 2.5px);
+  background-size:57px 61px,83px 79px,41px 47px,97px 89px}
+.hero .wrap{padding-top:5rem;padding-bottom:6.5rem;display:grid;gap:2.5rem;grid-template-columns:1.25fr .75fr;align-items:end}
+.hero h1{font-weight:800;font-size:clamp(2.6rem,7vw,5rem);letter-spacing:-.025em;max-width:11ch}
+.hero p.lead{max-width:34rem;font-size:1.2rem;margin:1.4rem 0 2rem;color:#d6e2e7}
+.cta{display:flex;flex-wrap:wrap;gap:.75rem}
+.weld{position:absolute;left:0;right:0;bottom:0;height:14px;
+  background:repeating-linear-gradient(100deg,var(--spark) 0 14px,#c98f12 14px 20px,#ffd877 20px 26px,var(--spark) 26px 40px)}
+.facts{list-style:none;margin:0;padding:1.25rem 1.4rem;border-left:4px solid var(--spark);background:rgba(255,255,255,.06);display:grid;gap:.9rem}
+.facts b{display:block;font:800 1.1rem var(--head)}
+.facts span{font-size:.95rem;color:#c3d3da}
+@media(max-width:800px){.hero .wrap{grid-template-columns:1fr;padding-top:3.5rem;padding-bottom:5rem}}
+
+/* secciones */
+section{padding:4.5rem 0}
+h2{font-weight:800;font-size:clamp(1.9rem,4.5vw,2.8rem);letter-spacing:-.02em;max-width:18ch}
+.sub{color:var(--muted);max-width:38rem;margin:.9rem 0 2.5rem}
+
+/* servicios: filas, no tarjetas */
+.svc{border-top:2px solid var(--ink)}
+.svc li{display:grid;grid-template-columns:minmax(0,13rem) 1fr;gap:1rem 2rem;padding:1.4rem 0;border-bottom:1px solid var(--line);align-items:baseline}
+.svc{list-style:none;margin:0;padding:0}
+.svc h3{font-size:1.6rem;font-weight:800;letter-spacing:-.01em}
+.svc p{margin:0;color:var(--muted);max-width:44rem}
+@media(max-width:640px){.svc li{grid-template-columns:1fr;gap:.3rem}}
+
+/* proceso: sí es una secuencia */
+.proc{background:var(--surface);border-block:1px solid var(--line)}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;counter-reset:s}
+.steps li{counter-increment:s;padding-top:1rem;border-top:6px solid var(--spark)}
+.steps li::before{content:counter(s);display:block;font:800 2.6rem var(--head);color:var(--steel);margin-bottom:.3rem}
+:root[data-theme="dark"] .steps li::before{color:var(--spark)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .steps li::before{color:var(--spark)}}
+.steps h3{font-size:1.25rem;margin-bottom:.4rem}
+.steps p{margin:0;color:var(--muted);font-size:.98rem}
+@media(max-width:800px){.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.steps{grid-template-columns:1fr}}
+
+/* contacto */
+.contact .wrap{display:grid;grid-template-columns:1fr 1fr;gap:3rem}
+.lines{list-style:none;margin:1.5rem 0 0;padding:0;display:grid;gap:1rem}
+.lines a{display:block;padding:1rem 1.1rem;border:2px solid var(--ink);border-radius:4px;text-decoration:none;font-weight:700;overflow-wrap:anywhere}
+.lines a small{display:block;font-weight:400;color:var(--muted)}
+.lines a:hover{background:var(--spark);color:var(--spark-ink);border-color:var(--spark)}
+.lines a:hover small{color:var(--spark-ink)}
+form{display:grid;gap:1rem;background:var(--surface);padding:1.5rem;border:1px solid var(--line);border-radius:6px}
+label{display:grid;gap:.35rem;font-weight:700;font-size:.95rem}
+input,select,textarea{font:inherit;padding:.7rem .8rem;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink);width:100%}
+textarea{min-height:96px;resize:vertical}
+.note{font-size:.88rem;color:var(--muted);margin:0}
+@media(max-width:800px){.contact .wrap{grid-template-columns:1fr;gap:2rem}}
+
+footer{background:var(--steel);color:#c3d3da;padding:2rem 0;font-size:.92rem}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 2rem}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="#inicio">Remodelaciones Dale Jiménez</a>
+    <nav aria-label="Principal">
+      <a href="#servicios">Servicios</a>
+      <a href="#proceso">Cómo trabajamos</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </div>
+</header>
+
+<main id="inicio">
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <h1>Obras bien hechas, de la estructura al acabado.</h1>
+        <p class="lead">Soldadura, fontanería, electricidad, granito y construcción en un solo equipo. Usted nos cuenta qué necesita y nosotros lo resolvemos de principio a fin.</p>
+        <div class="cta">
+          <a class="btn btn-spark" href="#contacto">Pedir cotización</a>
+          <a class="btn btn-line" href="tel:+50578901907">Llamar al 7890 1907</a>
+        </div>
+      </div>
+      <ul class="facts" aria-label="Lo que ofrecemos">
+        <li><b>Un solo contacto</b><span>Un equipo para todos los oficios de su obra.</span></li>
+        <li><b>Cotización clara</b><span>Usted sabe qué incluye y cuánto cuesta antes de empezar.</span></li>
+        <li><b>Trabajo garantizado</b><span>Revisamos cada detalle antes de entregar.</span></li>
+      </ul>
+    </div>
+    <div class="weld" aria-hidden="true"></div>
+  </div>
+
+  <section id="servicios">
+    <div class="wrap">
+      <h2>Todo lo que su obra necesita</h2>
+      <p class="sub">Desde reparar una tubería hasta levantar una construcción nueva.</p>
+      <ul class="svc">
+        <li><h3>Soldadura</h3><p>Portones, rejas, barandas, estructuras y trabajos a la medida en hierro y acero.</p></li>
+        <li><h3>Fontanería</h3><p>Instalación y reparación de tuberías, baños, cocinas, tanques y desagües.</p></li>
+        <li><h3>Construcciones</h3><p>Casas, ampliaciones, muros y obras nuevas, con buena base y buenos materiales.</p></li>
+        <li><h3>Electricidad</h3><p>Instalaciones eléctricas seguras, tableros, iluminación y reparación de fallas.</p></li>
+        <li><h3>Instalación de granito</h3><p>Cubiertas de cocina, baños, gradas y pisos, cortados y pulidos con precisión.</p></li>
+        <li><h3>Remodelaciones</h3><p>Renovamos cocinas, baños, fachadas y espacios completos para darles una vida nueva.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="proc" id="proceso">
+    <div class="wrap">
+      <h2>Así trabajamos</h2>
+      <p class="sub">Cuatro pasos, sin sorpresas.</p>
+      <ol class="steps">
+        <li><h3>Nos cuenta</h3><p>Por llamada o WhatsApp nos dice qué necesita.</p></li>
+        <li><h3>Visitamos y medimos</h3><p>Vemos el lugar y tomamos medidas reales.</p></li>
+        <li><h3>Cotizamos</h3><p>Le damos un precio claro con materiales y tiempos.</p></li>
+        <li><h3>Hacemos y entregamos</h3><p>Trabajamos con orden y revisamos juntos el resultado.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="contact" id="contacto">
+    <div class="wrap">
+      <div>
+        <h2>Hablemos de su proyecto</h2>
+        <p class="sub" style="margin-bottom:0">Escríbanos o llámenos. Con gusto le respondemos.</p>
+        <ul class="lines">
+          <li><a href="tel:+50578901907"><small>Teléfono</small>+505 7890 1907</a></li>
+          <li><a href="https://wa.me/50578901907"><small>WhatsApp</small>Enviar mensaje</a></li>
+          <li><a href="mailto:nelsonjimenez2020@gmail.com"><small>Correo</small>nelsonjimenez2020@gmail.com</a></li>
+        </ul>
+      </div>
+      <form id="f">
+        <label>Su nombre<input id="n" required autocomplete="name"></label>
+        <label>¿Qué necesita?
+          <select id="s">
+            <option>Soldadura</option><option>Fontanería</option><option>Construcción</option>
+            <option>Electricidad</option><option>Instalación de granito</option><option>Remodelación</option>
+          </select>
+        </label>
+        <label>Cuéntenos un poco<textarea id="d" placeholder="Ejemplo: cambiar la cubierta de la cocina por granito"></textarea></label>
+        <button class="btn btn-spark" type="submit">Enviar por WhatsApp</button>
+        <p class="note">Se abrirá WhatsApp con su mensaje listo para enviar.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© Remodelaciones Dale Jiménez</span>
+    <span>Nicaragua · +505 7890 1907</span>
+  </div>
+</footer>
+
+<script>
+document.getElementById('f').addEventListener('submit',function(e){
+  e.preventDefault();
+  var n=document.getElementById('n').value.trim();
+  var s=document.getElementById('s').value;
+  var d=document.getElementById('d').value.trim();
+  var t='Hola, soy '+n+'. Necesito una cotización de: '+s+'.'+(d?' '+d:'');
+  window.open('https://wa.me/50578901907?text='+encodeURIComponent(t),'_blank','noopener');
+});
+</script>
+</body>
+</html>
